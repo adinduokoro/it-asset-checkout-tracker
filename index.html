@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IT Asset Checkout Tracker - Prototype</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>IT Asset Checkout Tracker</h1>
+      <p class="subtitle">Prototype Feature: Asset Checkout</p>
+    </header>
+
+    <section class="card">
+      <h2>Checkout Asset</h2>
+
+      <form id="checkoutForm" novalidate>
+        <div class="row">
+          <label for="employeeSelect">Employee</label>
+          <select id="employeeSelect" required>
+            <option value="">Select employee...</option>
+          </select>
+          <small class="error" id="employeeError"></small>
+        </div>
+
+        <div class="row">
+          <label for="assetSelect">Asset</label>
+          <select id="assetSelect" required>
+            <option value="">Select asset...</option>
+          </select>
+          <small class="error" id="assetError"></small>
+        </div>
+
+        <div class="row">
+          <label for="dueDate">Due date</label>
+          <input id="dueDate" type="date" required />
+          <small class="error" id="dueDateError"></small>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Check Out</button>
+          <button type="button" id="resetBtn" class="secondary">Reset Demo Data</button>
+        </div>
+
+        <div id="statusBanner" class="banner" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Current Checkouts</h2>
+      <div id="checkoutList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Assets</h2>
+      <div id="assetList" class="list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
